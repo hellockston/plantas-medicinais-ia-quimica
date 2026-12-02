@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador 3D — Plantas Medicinais e Química Orgânica</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <h1>Simulador 3D — Plantas Medicinais, Química e Cultura</h1>
+      <p class="sub">Recurso didático interativo com assistente de IA · Ensino Básico · Experimentação de baixo custo</p>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="painel painel-esq">
+      <section class="bloco">
+        <h2>1. Escolha a planta</h2>
+        <div id="lista-plantas" class="lista-plantas" role="listbox" aria-label="Plantas medicinais"></div>
+      </section>
+
+      <section class="bloco">
+        <h2>2. O que você quer ver?</h2>
+        <div class="modos" role="radiogroup">
+          <button class="modo ativo" data-modo="morfologia" type="button">Morfologia 3D</button>
+          <button class="modo" data-modo="molecula" type="button">Molécula do composto</button>
+          <button class="modo" data-modo="organismo" type="button">Ação no organismo</button>
+          <button class="modo" data-modo="cultura" type="button">História e cultura</button>
+        </div>
+      </section>
+
+      <section class="bloco ficha" id="ficha">
+        <h2>Ficha da planta</h2>
+        <div id="ficha-conteudo"></div>
+      </section>
+    </aside>
+
+    <section class="palco">
+      <canvas id="cena3d" aria-label="Visualização tridimensional"></canvas>
+      <div id="overlay-info" class="overlay-info" hidden></div>
+      <div class="legenda" id="legenda"></div>
+    </section>
+
+    <aside class="painel painel-dir">
+      <section class="bloco chat-bloco">
+        <h2>3. Assistente de IA</h2>
+        <p class="dica-chat">Pergunte sobre a planta, como ela age no organismo ou sua história cultural.</p>
+        <div id="chat-historico" class="chat-historico" aria-live="polite"></div>
+        <div class="sugestoes" id="sugestoes"></div>
+        <form id="form-chat" class="form-chat">
+          <input id="input-chat" type="text" placeholder="Ex.: Como a jurema age no organismo?" autocomplete="off" maxlength="200" />
+          <button type="submit" aria-label="Enviar">➤</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="rodape">
+    <p>
+      Material didático do artigo · Acesse também os slides, questionários e roteiros experimentais em
+      <a href="https://github.com/hellockston/plantas-medicinais-ia-quimica" target="_blank" rel="noopener">github.com/hellockston/plantas-medicinais-ia-quimica</a>
+    </p>
+    <p class="aviso">Uso educacional. Não ingerir extratos. Conteúdo do assistente: base teórica revisada (não substitui fontes primárias).</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
