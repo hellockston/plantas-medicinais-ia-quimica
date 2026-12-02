@@ -222,10 +222,317 @@ function mat(cor) {
   return new THREE.MeshStandardMaterial({ color: cor, roughness: 0.75, metalness: 0.05 });
 }
 
+function folhaMesh(tipo, corHex) {
+  const m = mat(corHex);
+  if (tipo === 'grossa') {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), m);
+    mesh.scale.set(1.3, 0.55, 1.0);
+    return mesh;
+  }
+  if (tipo === 'lanceolada' || tipo === 'fina') {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), m);
+    mesh.scale.set(1.8, 0.22, 0.55);
+    return mesh;
+  }
+  if (tipo === 'pinada') {
+    const grp = new THREE.Group();
+    const rachis = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.5, 6), mat(0x558b2f));
+    rachis.rotation.z = Math.PI / 2;
+    grp.add(rachis);
+    for (let i = 0; i < 4; i++) {
+      for (const lado of [-1, 1]) {
+        const leaflet = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), m);
+        leaflet.scale.set(1.4, 0.3, 0.7);
+        leaflet.position.set(-0.2 + i * 0.12, lado * 0.07, 0);
+        leaflet.rotation.z = lado * 0.5;
+        grp.add(leaflet);
+      }
+    }
+    return grp;
+  }
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 8), m);
+  mesh.scale.set(1.4, 0.3, 0.9);
+  return mesh;
+}
+
+function florMesh(tipo, corHex) {
+  const grp = new THREE.Group();
+  if (tipo === 'discoidal') {
+    const n = 10;
+    for (let i = 0; i < n; i++) {
+      const petala = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), mat(corHex));
+      petala.scale.set(1.6, 0.25, 0.7);
+      const ang = (i / n) * Math.PI * 2;
+      petala.position.set(Math.cos(ang) * 0.14, 0, Math.sin(ang) * 0.14);
+      petala.rotation.y = ang;
+      grp.add(petala);
+    }
+    const disco = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), mat(0xf9a825));
+    disco.position.y = 0.03;
+    disco.scale.y = 0.6;
+    grp.add(disco);
+  } else if (tipo === 'umbela') {
+    const n = 7;
+    for (let i = 0; i < n; i++) {
+      const ang = (i / n) * Math.PI * 2;
+      const pedunculo = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.35, 6), mat(0x558b2f));
+      pedunculo.position.set(Math.cos(ang) * 0.12, -0.15, Math.sin(ang) * 0.12);
+      pedunculo.rotation.z = Math.cos(ang) * 0.5;
+      pedunculo.rotation.x = Math.sin(ang) * 0.5;
+      grp.add(pedunculo);
+      const florinha = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), mat(corHex));
+      florinha.position.set(Math.cos(ang) * 0.28, 0.02, Math.sin(ang) * 0.28);
+      grp.add(florinha);
+    }
+    const centro = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), mat(corHex));
+    grp.add(centro);
+  } else if (tipo === 'globular') {
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), mat(corHex));
+    grp.add(core);
+    for (let i = 0; i < 12; i++) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), mat(corHex));
+      const phi = Math.acos(1 - 2 * (i + 0.5) / 12);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      puff.position.set(
+        0.12 * Math.sin(phi) * Math.cos(theta),
+        0.12 * Math.cos(phi),
+        0.12 * Math.sin(phi) * Math.sin(theta)
+      );
+      grp.add(puff);
+    }
+  } else if (tipo === 'tubular') {
+    const n = 6;
+    for (let i = 0; i < n; i++) {
+      const tubo = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.12, 4, 8), mat(corHex));
+      const ang = (i / n) * Math.PI * 2;
+      tubo.position.set(Math.cos(ang) * 0.1, 0.05, Math.sin(ang) * 0.1);
+      tubo.rotation.z = Math.cos(ang) * 0.7;
+      tubo.rotation.x = Math.sin(ang) * 0.7;
+      grp.add(tubo);
+    }
+  } else if (tipo === 'panicula') {
+    const offsets = [
+      [0, 0, 0], [0.12, 0.1, 0.05], [-0.1, 0.08, -0.06],
+      [0.05, -0.08, 0.12], [-0.08, 0.14, 0.1], [0.1, -0.05, -0.1],
+      [-0.12, 0.02, 0.08], [0.02, 0.16, -0.1],
+    ];
+    for (const [ox, oy, oz] of offsets) {
+      const ramo = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), mat(corHex));
+      ramo.position.set(ox, oy, oz);
+      grp.add(ramo);
+    }
+  } else {
+    const n = 6;
+    for (let i = 0; i < n; i++) {
+      const flo = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), mat(corHex));
+      flo.position.set(i % 2 ? 0.04 : -0.04, i * 0.07, 0);
+      grp.add(flo);
+    }
+  }
+  return grp;
+}
+
+function adicionarEspinhos(g, yBase, altura, troncoR) {
+  for (let i = 0; i < 8; i++) {
+    const ang = (i / 8) * Math.PI * 2;
+    const y = yBase + 0.3 + (i % 4) * (altura / 5);
+    const espinho = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.12, 6), mat(0x4e342e));
+    espinho.position.set(Math.cos(ang) * troncoR, y, Math.sin(ang) * troncoR);
+    espinho.rotation.z = -Math.cos(ang) * Math.PI / 2;
+    espinho.rotation.x = Math.sin(ang) * Math.PI / 2;
+    g.add(espinho);
+  }
+}
+
+function adicionarFrutos(g, tipo) {
+  if (tipo === 'goiaba') {
+    const posicoes = [[0.4, 2.0, 0.2], [-0.3, 2.3, -0.2], [0.1, 1.7, 0.4]];
+    for (const [x, y, z] of posicoes) {
+      const fruto = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), mat(0x8bc34a));
+      fruto.position.set(x, y, z);
+      g.add(fruto);
+      const boca = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 6), mat(0x558b2f));
+      boca.position.set(x, y + 0.16, z);
+      g.add(boca);
+    }
+  } else if (tipo === 'caju') {
+    const posicoes = [[0.5, 2.1, 0.1], [-0.4, 2.4, 0.3], [0.2, 1.8, -0.3]];
+    for (const [x, y, z] of posicoes) {
+      const pedunculo = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), mat(0xe53935));
+      pedunculo.scale.set(1, 1.2, 1);
+      pedunculo.position.set(x, y, z);
+      g.add(pedunculo);
+      const castanha = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), mat(0x5d4037));
+      castanha.scale.set(0.9, 1.2, 0.7);
+      castanha.position.set(x + 0.08, y - 0.18, z);
+      castanha.rotation.z = 0.5;
+      g.add(castanha);
+    }
+  }
+}
+
+function criarErva(g, o) {
+  const yBase = 0.85;
+  const nTalos = 3 + Math.round(o.abertura);
+  for (let t = 0; t < nTalos; t++) {
+    const ang = (t / nTalos) * Math.PI * 2;
+    const h = (1.0 + (t % 3) * 0.25) * o.escala;
+    const talo = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, h, 8), mat(0x558b2f));
+    const x = Math.cos(ang) * 0.15 * o.abertura;
+    const z = Math.sin(ang) * 0.15 * o.abertura;
+    talo.position.set(x, yBase + h / 2, z);
+    g.add(talo);
+
+    const nPares = o.folhaTipo === 'grossa' ? 3 : 4;
+    for (let i = 0; i < nPares; i++) {
+      const y = yBase + 0.2 * o.escala + (i / nPares) * h * 0.7;
+      for (const lado of [-1, 1]) {
+        const folha = folhaMesh(o.folhaTipo, o.corFolha);
+        folha.position.set(x + lado * 0.15, y, z);
+        folha.rotation.y = ang + lado * Math.PI / 2;
+        folha.rotation.z = 0.4;
+        g.add(folha);
+      }
+    }
+
+    const flor = florMesh(o.florTipo, o.corFlor);
+    flor.position.set(x, yBase + h, z);
+    g.add(flor);
+  }
+}
+
+function criarArbusto(g, o) {
+  const yBase = 0.85;
+  const h = 1.8 * o.escala;
+  const troncoCor = o.troncoTipo === 'torto' ? 0x5d4037 : o.troncoTipo === 'claro' ? 0x8d6e63 : 0x558b2f;
+  const troncoR = o.troncoTipo === 'torto' ? 0.14 : 0.1;
+
+  const tronco = new THREE.Mesh(
+    new THREE.CylinderGeometry(troncoR * 0.7, troncoR, h, 12),
+    mat(troncoCor)
+  );
+  tronco.position.set(o.troncoTipo === 'torto' ? 0.08 : 0, yBase + h / 2, 0);
+  if (o.troncoTipo === 'torto') tronco.rotation.z = 0.18;
+  g.add(tronco);
+
+  if (o.espinhos) adicionarEspinhos(g, yBase, h, troncoR);
+
+  const nRamos = 5 + Math.round(o.abertura * 2);
+  for (let i = 0; i < nRamos; i++) {
+    const ang = (i / nRamos) * Math.PI * 2;
+    const raio = 0.3 + (i % 3) * 0.12 * o.abertura;
+    const y = yBase + 0.5 * o.escala + (i / nRamos) * h * 0.8;
+    const folha = folhaMesh(o.folhaTipo, o.corFolha);
+    folha.position.set(Math.cos(ang) * raio + (o.troncoTipo === 'torto' ? 0.1 : 0), y, Math.sin(ang) * raio);
+    folha.rotation.y = ang;
+    folha.rotation.z = 0.35;
+    g.add(folha);
+
+    if (i % 2 === 0) {
+      const flor = florMesh(o.florTipo, o.corFlor);
+      flor.position.set(Math.cos(ang) * raio * 0.7, yBase + h + (i % 3) * 0.12, Math.sin(ang) * raio * 0.7);
+      g.add(flor);
+    }
+  }
+
+  const topo = florMesh(o.florTipo, o.corFlor);
+  topo.position.set(o.troncoTipo === 'torto' ? 0.15 : 0, yBase + h + 0.1, 0);
+  g.add(topo);
+}
+
+function criarArvore(g, o) {
+  const yBase = 0.85;
+  const h = 2.6 * o.escala;
+  const troncoCor = o.troncoTipo === 'claro' ? 0xa1887f : o.troncoTipo === 'verde' ? 0x558b2f : 0x5d4037;
+  const tronco = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.14, 0.22, h, 12),
+    mat(troncoCor)
+  );
+  tronco.position.y = yBase + h / 2;
+  g.add(tronco);
+
+  const nCopa = 4 + Math.round(o.abertura * 2);
+  const copaY = yBase + h;
+  for (let i = 0; i < nCopa; i++) {
+    const ang = (i / nCopa) * Math.PI * 2;
+    const raio = 0.45 + (i % 3) * 0.18 * o.abertura;
+    const y = copaY - 0.3 + (i % 3) * 0.25;
+    const folha = folhaMesh(o.folhaTipo, o.corFolha);
+    folha.position.set(Math.cos(ang) * raio, y, Math.sin(ang) * raio);
+    folha.rotation.y = ang;
+    folha.rotation.z = 0.3;
+    g.add(folha);
+
+    const matorrao = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), mat(o.corFolha));
+    matorrao.position.set(Math.cos(ang) * raio * 0.6, y + 0.15, Math.sin(ang) * raio * 0.6);
+    matorrao.scale.set(1.2, 0.8, 1.2);
+    g.add(matorrao);
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const ang = (i / 3) * Math.PI * 2 + 0.5;
+    const flor = florMesh(o.florTipo, o.corFlor);
+    flor.position.set(Math.cos(ang) * 0.5, copaY + 0.2, Math.sin(ang) * 0.5);
+    g.add(flor);
+  }
+
+  if (o.fruto) adicionarFrutos(g, o.fruto);
+}
+
+function criarCipo(g, o) {
+  const pts = [];
+  const nPts = 40;
+  for (let i = 0; i <= nPts; i++) {
+    const t = i / nPts;
+    const ang = t * Math.PI * 4;
+    const raio = 0.25 + t * 0.15;
+    pts.push(new THREE.Vector3(
+      Math.cos(ang) * raio,
+      0.85 + t * 2.4 * o.escala,
+      Math.sin(ang) * raio
+    ));
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.05, 8), mat(0x4a7c3f));
+  g.add(tube);
+
+  for (let i = 5; i < 35; i += 4) {
+    const pt = curve.getPoint(i / nPts);
+    const folha = folhaMesh(o.folhaTipo, o.corFolha);
+    folha.position.copy(pt).add(new THREE.Vector3(0.15, 0.05, 0));
+    folha.rotation.y = i;
+    g.add(folha);
+  }
+
+  const topo = curve.getPoint(1);
+  for (let i = 0; i < 5; i++) {
+    const flor = florMesh(o.florTipo, o.corFlor);
+    flor.position.set(
+      topo.x + Math.cos(i * 1.3) * 0.2,
+      topo.y - 0.1 + (i % 3) * 0.15,
+      topo.z + Math.sin(i * 1.3) * 0.2
+    );
+    g.add(flor);
+  }
+}
+
 function desenharPlanta(p) {
-  const cor = new THREE.Color(p.cor);
+  const corFolha = new THREE.Color(p.cor);
   const corFlor = new THREE.Color(p.flor);
   const g = state.grupo;
+  const v = p.visual || {};
+  const habito = v.habito || (p.tipo === 'cipó' ? 'cipó' : p.tipo === 'arvore' ? 'arvore' : p.tipo === 'arvoreta' ? 'arbusto' : 'erva');
+  const opts = {
+    corFolha: corFolha.getHex(),
+    corFlor: corFlor.getHex(),
+    folhaTipo: v.folha || 'oval',
+    florTipo: v.flor || 'globular',
+    fruto: v.fruto || null,
+    troncoTipo: v.tronco || (habito === 'erva' || habito === 'cipó' ? 'verde' : 'ereto'),
+    espinhos: !!v.espinhos,
+    escala: v.altura || 1,
+    abertura: v.abertura || 1,
+  };
 
   const vaso = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.5, 0.8, 24), mat(0x8d6e63));
   vaso.position.y = 0.4;
@@ -235,42 +542,24 @@ function desenharPlanta(p) {
   terra.position.y = 0.82;
   g.add(terra);
 
-  const tipo = p.tipo;
-  const altura = tipo === 'arvore' ? 3.2 : tipo === 'arvoreta' ? 2.4 : tipo === 'cipó' ? 2.8 : 1.9;
+  if (habito === 'cipó') criarCipo(g, opts);
+  else if (habito === 'erva') criarErva(g, opts);
+  else if (habito === 'arbusto') criarArbusto(g, opts);
+  else criarArvore(g, opts);
 
-  const tronco = new THREE.Mesh(
-    new THREE.CylinderGeometry(tipo === 'erba' ? 0.06 : 0.14, tipo === 'erba' ? 0.09 : 0.2, altura, 12),
-    mat(tipo === 'erba' ? 0x558b2f : 0x5d4037)
-  );
-  tronco.position.y = 0.85 + altura / 2;
-  g.add(tronco);
-
-  const nFolhas = tipo === 'erba' ? 10 : 14;
-  for (let i = 0; i < nFolhas; i++) {
-    const folha = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 8), mat(cor.getHex()));
-    folha.scale.set(1.4, 0.35, 0.9);
-    const ang = (i / nFolhas) * Math.PI * 2;
-    const raio = tipo === 'erba' ? 0.35 + (i % 3) * 0.12 : 0.55 + (i % 4) * 0.1;
-    const y = 1.1 + (i / nFolhas) * altura * 0.85;
-    folha.position.set(Math.cos(ang) * raio, y, Math.sin(ang) * raio);
-    folha.rotation.y = ang;
-    folha.rotation.z = 0.35;
-    g.add(folha);
+  if (habito === 'arvore') {
+    state.camera.position.set(0, 3.0, 7.5);
+    state.controls.target.set(0, 2.4, 0);
+  } else if (habito === 'cipó') {
+    state.camera.position.set(0, 3.2, 7);
+    state.controls.target.set(0, 2.6, 0);
+  } else if (habito === 'arbusto') {
+    state.camera.position.set(0, 2.4, 6.5);
+    state.controls.target.set(0, 1.8, 0);
+  } else {
+    state.camera.position.set(0, 2.0, 6);
+    state.controls.target.set(0, 1.3, 0);
   }
-
-  const nFlores = tipo === 'erba' ? 5 : 6;
-  for (let i = 0; i < nFlores; i++) {
-    const flor = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), mat(corFlor.getHex()));
-    const ang = (i / nFlores) * Math.PI * 2 + 0.4;
-    flor.position.set(Math.cos(ang) * 0.45, 0.85 + altura + (i % 2) * 0.2, Math.sin(ang) * 0.45);
-    g.add(flor);
-    const miolo = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), mat(0xf9a825));
-    miolo.position.copy(flor.position);
-    g.add(miolo);
-  }
-
-  state.camera.position.set(0, 2.6, 6.5);
-  state.controls.target.set(0, 2, 0);
 }
 
 function desenharMolecula(p) {
@@ -404,7 +693,8 @@ function desenharCultura(p) {
 function atualizarLegenda(p, modo) {
   const legenda = document.getElementById('legenda');
   if (modo === 'morfologia') {
-    legenda.innerHTML = `<strong>${p.nome}</strong> (<em>${p.cientifico}</em>) · ${p.familia}<br/>${p.regiao}<br/>Gire a cena com o mouse; aproxime com a rolagem.`;
+    const morfo = p.visual?.morfologia ? `<br/>${p.visual.morfologia}` : '';
+    legenda.innerHTML = `<strong>${p.nome}</strong> (<em>${p.cientifico}</em>) · ${p.familia}<br/>${p.regiao}${morfo}<br/>Gire a cena com o mouse; aproxime com a rolagem.`;
   } else if (modo === 'molecula') {
     legenda.innerHTML = `<strong>${p.composto}</strong> · Função: ${p.funcao} · ${p.formula}<br/>Esferas e barras representam átomos e ligações de forma simplificada.`;
   } else if (modo === 'cultura') {

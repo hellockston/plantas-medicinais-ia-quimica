@@ -20,12 +20,25 @@
       "composto": "Boldina",
       "funcao": "Alcaloide",
       "formula": "C19H21NO4",
-      "molecula": { "centros": 4, "grupos": ["anel aromático", "amina terciária", "metoxilas"], "destaque": "nitrogênio do alcaloide" },
+      "molecula": {
+        "centros": 4,
+        "grupos": [
+          "anel aromático",
+          "amina terciária",
+          "metoxilas"
+        ],
+        "destaque": "nitrogênio do alcaloide"
+      },
       "acao": {
         "via": "Oral (chá/folhas secas)",
         "alvo": "Trato digestivo e fígado",
         "resumo": "Os alcaloides do boldo interagem com receptores do trato digestivo, contribuindo para a ação colerética e digestiva descrita no uso tradicional. Em laboratório, o reagente de Dragendorff complexa o nitrogênio do alcaloide, formando precipitado alaranjado.",
-        "etapas": ["Ingestão do chá", "Absorção intestinal", "Metabolismo hepático", "Ação no trato digestivo"]
+        "etapas": [
+          "Ingestão do chá",
+          "Absorção intestinal",
+          "Metabolismo hepático",
+          "Ação no trato digestivo"
+        ]
       },
       "cultura": {
         "historico": "O boldo é originário do Chile e passou a ser amplamente cultivado e utilizado na América do Sul. No Brasil, integra a farmacopea caseira como chá digestivo e hepatoprotetor.",
@@ -34,10 +47,46 @@
       },
       "experimento": "Dragendorff → precipitado alaranjado/marrom",
       "perguntas": [
-        { "q": ["boldo", "boldina", "função", "alcaloide"], "a": "O boldo (Peumus boldus) contém boldina, um alcaloide. Função orgânica: alcaloide (composto nitrogenado básico). No roteiro, identifica-se com o reagente de Dragendorff, que forma precipitado alaranjado." },
-        { "q": ["boldo", "ação", "organismo", "fígado", "digestivo"], "a": "Ação no organismo: os alcaloides do boldo atuam no trato digestivo e têm ação colerética (estimulo à bile), conforme o uso tradicional e estudos fitoquímicos. A extração em laboratório usa álcool e o teste com Dragendorff confirma a classe." },
-        { "q": ["boldo", "história", "cultura", "origem"], "a": "O boldo é originário do Chile e passou a ser cultivado em toda a América do Sul. No Brasil, tornou-se parte da cultura popular de chás medicinais, associado ao cuidado digestivo." }
-      ]
+        {
+          "q": [
+            "boldo",
+            "boldina",
+            "função",
+            "alcaloide"
+          ],
+          "a": "O boldo (Peumus boldus) contém boldina, um alcaloide. Função orgânica: alcaloide (composto nitrogenado básico). No roteiro, identifica-se com o reagente de Dragendorff, que forma precipitado alaranjado."
+        },
+        {
+          "q": [
+            "boldo",
+            "ação",
+            "organismo",
+            "fígado",
+            "digestivo"
+          ],
+          "a": "Ação no organismo: os alcaloides do boldo atuam no trato digestivo e têm ação colerética (estimulo à bile), conforme o uso tradicional e estudos fitoquímicos. A extração em laboratório usa álcool e o teste com Dragendorff confirma a classe."
+        },
+        {
+          "q": [
+            "boldo",
+            "história",
+            "cultura",
+            "origem"
+          ],
+          "a": "O boldo é originário do Chile e passou a ser cultivado em toda a América do Sul. No Brasil, tornou-se parte da cultura popular de chás medicinais, associado ao cuidado digestivo."
+        }
+      ],
+      "visual": {
+        "habito": "arbusto",
+        "folha": "oval",
+        "flor": "espicula",
+        "fruto": null,
+        "tronco": "verde",
+        "espinhos": false,
+        "altura": 1.1,
+        "abertura": 1.2,
+        "morfologia": "Arbusto denso de folhas ovais curtas; flores axilares creme em espiga."
+      }
     },
     {
       "id": "manjericao",
@@ -51,12 +100,25 @@
       "composto": "Ácido rosmarínico",
       "funcao": "Fenol",
       "formula": "C18H16O8",
-      "molecula": { "centros": 3, "grupos": ["anel aromático", "hidroxilas fenólicas", "éster"], "destaque": "–OH fenólico" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "anel aromático",
+          "hidroxilas fenólicas",
+          "éster"
+        ],
+        "destaque": "–OH fenólico"
+      },
       "acao": {
         "via": "Oral e tópica",
         "alvo": "Sistema inflamatório",
         "resumo": "Os fenóis, como o ácido rosmarínico, doam hidrogênio para radicais livres, atuando como antioxidantes. O FeCl₃ reage com o –OH fenólico, formando complexo de coloração violeta/esverdeada.",
-        "etapas": ["Ingestão/uso tópico", "Absorção", "Neutralização de espécies reativas", "Efeito anti-inflamatório"]
+        "etapas": [
+          "Ingestão/uso tópico",
+          "Absorção",
+          "Neutralização de espécies reativas",
+          "Efeito anti-inflamatório"
+        ]
       },
       "cultura": {
         "historico": "O manjericão tem origem no sul da Ásia e África e acompanha a culinária e a medicina popular em muitos países.",
@@ -65,10 +127,45 @@
       },
       "experimento": "FeCl₃ → coloração violeta/esverdeada",
       "perguntas": [
-        { "q": ["manjericão", "manjericao", "fenol", "rosmarínico", "rosmarinico"], "a": "O manjericão contém ácido rosmarínico, um fenol (função orgânica com –OH ligado a anel aromático). O teste com FeCl₃ a 1% dá coloração violeta ou esverdeada, indicando fenóis." },
-        { "q": ["manjericão", "ação", "organismo", "antioxidante"], "a": "Os fenóis do manjericão atuam como antioxidantes: doam hidrogênio a radicais livres, reduzindo o estresse oxidativo — mecanismo estudado em vários estudos fitoquímicos." },
-        { "q": ["manjericão", "história", "cultura"], "a": "Originário da Ásia meridional, o manjericão difundiu-se pela culinária e pela medicina popular. No Brasil, é comum em quintais e associado a chás calmantes." }
-      ]
+        {
+          "q": [
+            "manjericão",
+            "manjericao",
+            "fenol",
+            "rosmarínico",
+            "rosmarinico"
+          ],
+          "a": "O manjericão contém ácido rosmarínico, um fenol (função orgânica com –OH ligado a anel aromático). O teste com FeCl₃ a 1% dá coloração violeta ou esverdeada, indicando fenóis."
+        },
+        {
+          "q": [
+            "manjericão",
+            "ação",
+            "organismo",
+            "antioxidante"
+          ],
+          "a": "Os fenóis do manjericão atuam como antioxidantes: doam hidrogênio a radicais livres, reduzindo o estresse oxidativo — mecanismo estudado em vários estudos fitoquímicos."
+        },
+        {
+          "q": [
+            "manjericão",
+            "história",
+            "cultura"
+          ],
+          "a": "Originário da Ásia meridional, o manjericão difundiu-se pela culinária e pela medicina popular. No Brasil, é comum em quintais e associado a chás calmantes."
+        }
+      ],
+      "visual": {
+        "habito": "erva",
+        "folha": "oval",
+        "flor": "espicula",
+        "fruto": null,
+        "tronco": "verde",
+        "espinhos": false,
+        "altura": 1,
+        "abertura": 0.9,
+        "morfologia": "Erva de talos eretos com folhas opostas; espigas de flores brancas."
+      }
     },
     {
       "id": "erva-doce",
@@ -82,12 +179,25 @@
       "composto": "Anetol",
       "funcao": "Éter aromático",
       "formula": "C10H12O",
-      "molecula": { "centros": 2, "grupos": ["anel aromático", "éter (C–O–C)", "insaturação"], "destaque": "oxigênio do éter" },
+      "molecula": {
+        "centros": 2,
+        "grupos": [
+          "anel aromático",
+          "éter (C–O–C)",
+          "insaturação"
+        ],
+        "destaque": "oxigênio do éter"
+      },
       "acao": {
         "via": "Oral (chá/infusão)",
         "alvo": "Músculo liso gastrointestinal",
         "resumo": "O anetol, éter aromático, contribui para a ação antiespasmódica: reduz contrações do músculo liso intestinal, aliviando gases e cólicas. O aroma doce característico permite identificação sensorial.",
-        "etapas": ["Ingestão da infusão", "Absorção", "Relaxamento do músculo liso", "Alívio de cólicas e gases"]
+        "etapas": [
+          "Ingestão da infusão",
+          "Absorção",
+          "Relaxamento do músculo liso",
+          "Alívio de cólicas e gases"
+        ]
       },
       "cultura": {
         "historico": "A erva-doce é cultivada desde a Antiguidade no Mediterrâneo; as sementes cheiram a anis e integram chás digestivos no mundo todo.",
@@ -96,10 +206,46 @@
       },
       "experimento": "Infusão + papel filtro → aroma adocicado de anis",
       "perguntas": [
-        { "q": ["erva-doce", "erva doce", "anetol", "éter", "eter"], "a": "A erva-doce contém anetol, cuja função orgânica é éter aromático (oxigênio ligado a dois carbonos sp2/sp3). Identifica-se pelo aroma doce característico da infusão em papel filtro." },
-        { "q": ["erva-doce", "ação", "organismo", "cólica", "gás"], "a": "O anetol atua relaxando o músculo liso do intestino (ação antiespasmódica), o que ajuda a reduzir gases e cólicas — base do uso tradicional em chás." },
-        { "q": ["erva-doce", "história", "cultura"], "a": "Cultivada desde a Antiguidade no Mediterrâneo, a erva-doce espalhou-se pela culinária e pela medicina popular; no Brasil, é uma das sementes mais usadas em chás digestivos." }
-      ]
+        {
+          "q": [
+            "erva-doce",
+            "erva doce",
+            "anetol",
+            "éter",
+            "eter"
+          ],
+          "a": "A erva-doce contém anetol, cuja função orgânica é éter aromático (oxigênio ligado a dois carbonos sp2/sp3). Identifica-se pelo aroma doce característico da infusão em papel filtro."
+        },
+        {
+          "q": [
+            "erva-doce",
+            "ação",
+            "organismo",
+            "cólica",
+            "gás"
+          ],
+          "a": "O anetol atua relaxando o músculo liso do intestino (ação antiespasmódica), o que ajuda a reduzir gases e cólicas — base do uso tradicional em chás."
+        },
+        {
+          "q": [
+            "erva-doce",
+            "história",
+            "cultura"
+          ],
+          "a": "Cultivada desde a Antiguidade no Mediterrâneo, a erva-doce espalhou-se pela culinária e pela medicina popular; no Brasil, é uma das sementes mais usadas em chás digestivos."
+        }
+      ],
+      "visual": {
+        "habito": "erva",
+        "folha": "lanceolada",
+        "flor": "umbela",
+        "fruto": null,
+        "tronco": "verde",
+        "espinhos": false,
+        "altura": 1.2,
+        "abertura": 1,
+        "morfologia": "Folhas finas e lanceoladas; flores em umbela (leque) na ponta dos talos."
+      }
     },
     {
       "id": "goiabeira",
@@ -113,12 +259,25 @@
       "composto": "Ácido ascórbico e derivados fenólicos",
       "funcao": "Enol / ácido carboxílico",
       "formula": "C6H8O6",
-      "molecula": { "centros": 3, "grupos": ["enol", "hidroxilas", "lactona"], "destaque": "sistema enol/ascórbico" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "enol",
+          "hidroxilas",
+          "lactona"
+        ],
+        "destaque": "sistema enol/ascórbico"
+      },
       "acao": {
         "via": "Oral (fruto e folhas)",
         "alvo": "Sistema imune e pele",
         "resumo": "O ácido ascórbico (vitamina C) participa de reações de redução, protegendo células contra oxidação. Nas folhas, flavonoides e fenóis reagem com FeCl₃ (coloração esverdeada) e com NaHCO₃ (efervescência leve por ácidos.",
-        "etapas": ["Ingestão", "Absorção intestinal", "Transporte sistêmico", "Ação antioxidante"]
+        "etapas": [
+          "Ingestão",
+          "Absorção intestinal",
+          "Transporte sistêmico",
+          "Ação antioxidante"
+        ]
       },
       "cultura": {
         "historico": "A goiabeira é nativa das Américas e manteve-se em quintais do Nordeste; a fruta e as folhas têm uso alimentar e medicinal.",
@@ -127,10 +286,47 @@
       },
       "experimento": "FeCl₃ → esverdeado; NaHCO₃ → efervescência leve",
       "perguntas": [
-        { "q": ["goiabeira", "goiaba", "ascórbico", "ascorbico", "vitamina"], "a": "A goiabeira contém ácido ascórbico (vitamina C) e derivados fenólicos. Funções: enol associado a ácido carboxílico/lactona. O FeCl₃ dá coloração esverdeada; o NaHCO₃ causa leve efervescência." },
-        { "q": ["goiabeira", "ação", "organismo", "antioxidante"], "a": "O ácido ascórbico é redutor: doa elétrons e protege tecimentos contra oxidação. As folhas, usadas em chás no Nordeste, também apresentam flavonoides com atividade antioxidante." },
-        { "q": ["goiabeira", "história", "cultura", "mossoró", "quintal"], "a": "Nativa das Américas, a goiabeira é muito frequente em quintais do RN: em Mossoró, apareceu em 59% dos quintais estudados, com alto consenso de uso (fruto e folhas medicinais)." }
-      ]
+        {
+          "q": [
+            "goiabeira",
+            "goiaba",
+            "ascórbico",
+            "ascorbico",
+            "vitamina"
+          ],
+          "a": "A goiabeira contém ácido ascórbico (vitamina C) e derivados fenólicos. Funções: enol associado a ácido carboxílico/lactona. O FeCl₃ dá coloração esverdeada; o NaHCO₃ causa leve efervescência."
+        },
+        {
+          "q": [
+            "goiabeira",
+            "ação",
+            "organismo",
+            "antioxidante"
+          ],
+          "a": "O ácido ascórbico é redutor: doa elétrons e protege tecimentos contra oxidação. As folhas, usadas em chás no Nordeste, também apresentam flavonoides com atividade antioxidante."
+        },
+        {
+          "q": [
+            "goiabeira",
+            "história",
+            "cultura",
+            "mossoró",
+            "quintal"
+          ],
+          "a": "Nativa das Américas, a goiabeira é muito frequente em quintais do RN: em Mossoró, apareceu em 59% dos quintais estudados, com alto consenso de uso (fruto e folhas medicinais)."
+        }
+      ],
+      "visual": {
+        "habito": "arvore",
+        "folha": "oval",
+        "flor": "discoidal",
+        "fruto": "goiaba",
+        "tronco": "ereto",
+        "espinhos": false,
+        "altura": 1,
+        "abertura": 1.1,
+        "morfologia": "Árvore de copa arredondada; flores brancas e frutos verdes/rosados."
+      }
     },
     {
       "id": "camomila",
@@ -144,12 +340,25 @@
       "composto": "Apigenina",
       "funcao": "Fenol (flavonoide)",
       "formula": "C15H10O5",
-      "molecula": { "centros": 3, "grupos": ["sistema flavonóide", "hidroxilas fenólicas", "cromona"], "destaque": "–OH fenólicos" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "sistema flavonóide",
+          "hidroxilas fenólicas",
+          "cromona"
+        ],
+        "destaque": "–OH fenólicos"
+      },
       "acao": {
         "via": "Oral (chá)",
         "alvo": "Sistema nervoso",
         "resumo": "A apigenina liga-se a receptores do sistema nervoso central, contribuindo para o efeito calmante tradicional. Com bases (NaHCO₃/NaOH), os flavonoides intensificam a cor amarela — indicativo qualitativo.",
-        "etapas": ["Ingestão do chá", "Absorção", "Ligação a receptores", "Efeito ansiolítico/calmante"]
+        "etapas": [
+          "Ingestão do chá",
+          "Absorção",
+          "Ligação a receptores",
+          "Efeito ansiolítico/calmante"
+        ]
       },
       "cultura": {
         "historico": "A camomila é usada desde o Egito Antigo e integra a tradição europeia de chás calmantes; no Brasil, tornou-se bastante popular.",
@@ -158,10 +367,45 @@
       },
       "experimento": "NaHCO₃/NaOH → tom amarelado intenso",
       "perguntas": [
-        { "q": ["camomila", "apigenina", "flavonoide", "fenol"], "a": "A camomila contém apigenina, um flavonoide da classe dos fenóis. Com NaHCO₃ ou NaOH diluído, o extrato intensifica o tom amarelado, teste qualitativo de flavonoides." },
-        { "q": ["camomila", "ação", "organismo", "calma", "sono"], "a": "A apigenina interage com receptores do sistema nervoso central, o que ajuda a explicar o uso tradicional como calmante e para o sono. O chá é a forma clássica de consumo." },
-        { "q": ["camomila", "história", "cultura"], "a": "A camomila tem uso registrado desde o Egito Antigo e na tradição europeia. No Brasil, popularizou-se como chá calmante de farmácia e feira." }
-      ]
+        {
+          "q": [
+            "camomila",
+            "apigenina",
+            "flavonoide",
+            "fenol"
+          ],
+          "a": "A camomila contém apigenina, um flavonoide da classe dos fenóis. Com NaHCO₃ ou NaOH diluído, o extrato intensifica o tom amarelado, teste qualitativo de flavonoides."
+        },
+        {
+          "q": [
+            "camomila",
+            "ação",
+            "organismo",
+            "calma",
+            "sono"
+          ],
+          "a": "A apigenina interage com receptores do sistema nervoso central, o que ajuda a explicar o uso tradicional como calmante e para o sono. O chá é a forma clássica de consumo."
+        },
+        {
+          "q": [
+            "camomila",
+            "história",
+            "cultura"
+          ],
+          "a": "A camomila tem uso registrado desde o Egito Antigo e na tradição europeia. No Brasil, popularizou-se como chá calmante de farmácia e feira."
+        }
+      ],
+      "visual": {
+        "habito": "erva",
+        "folha": "fina",
+        "flor": "discoidal",
+        "fruto": null,
+        "tronco": "verde",
+        "espinhos": false,
+        "altura": 0.8,
+        "abertura": 1,
+        "morfologia": "Erva baixa de folhas finas; flores-marguerita com pétalas brancas e disco amarelo."
+      }
     },
     {
       "id": "cajueiro",
@@ -175,12 +419,25 @@
       "composto": "Flavonoides e taninos",
       "funcao": "Fenol",
       "formula": "Variados (ex.: quercetina C15H10O7)",
-      "molecula": { "centros": 3, "grupos": ["anel flavonóide", "hidroxilas", "éster/tanino"], "destaque": "fenóis da folha" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "anel flavonóide",
+          "hidroxilas",
+          "éster/tanino"
+        ],
+        "destaque": "fenóis da folha"
+      },
       "acao": {
         "via": "Tópica e oral (folhas)",
         "alvo": "Pele e sistema cardiovascular",
         "resumo": "Flavonoides e taninos das folhas atuam como antioxidantes e adstringentes. O FeCl₃ complexa os –OH fenóicos, gerando coloração violeta/esverdeada.",
-        "etapas": ["Aplicação/ingestão", "Absorção", "Ação antioxidante/adstringente", "Proteção de tecidos"]
+        "etapas": [
+          "Aplicação/ingestão",
+          "Absorção",
+          "Ação antioxidante/adstringente",
+          "Proteção de tecidos"
+        ]
       },
       "cultura": {
         "historico": "O cajueiro é nativo do Nordeste do Brasil, onde a castanha e a cajuína têm enorme valor alimentar e econômico.",
@@ -189,10 +446,46 @@
       },
       "experimento": "FeCl₃ → violeta/esverdeado",
       "perguntas": [
-        { "q": ["cajueiro", "caju", "flavonoide", "tanino", "fenol"], "a": "As folhas do cajueiro contêm flavonoides e taninos (fenóis). O FeCl₃ a 1% forma complexo de coloração violeta ou esverdeada, indicando essa classe." },
-        { "q": ["cajueiro", "ação", "organismo", "antioxidante"], "a": "Os flavonoides e taninos das folhas atuam como antioxidantes e adstringentes, o que embasa o uso tradicional em inflamações e cuidados com a pele." },
-        { "q": ["cajueiro", "história", "cultura", "nordeste"], "a": "O cajueiro é nativo do Nordeste do Brasil. Além do valor alimentar da castanha, folhas e casca têm uso medicinal em chás e preparos tópicos." }
-      ]
+        {
+          "q": [
+            "cajueiro",
+            "caju",
+            "flavonoide",
+            "tanino",
+            "fenol"
+          ],
+          "a": "As folhas do cajueiro contêm flavonoides e taninos (fenóis). O FeCl₃ a 1% forma complexo de coloração violeta ou esverdeada, indicando essa classe."
+        },
+        {
+          "q": [
+            "cajueiro",
+            "ação",
+            "organismo",
+            "antioxidante"
+          ],
+          "a": "Os flavonoides e taninos das folhas atuam como antioxidantes e adstringentes, o que embasa o uso tradicional em inflamações e cuidados com a pele."
+        },
+        {
+          "q": [
+            "cajueiro",
+            "história",
+            "cultura",
+            "nordeste"
+          ],
+          "a": "O cajueiro é nativo do Nordeste do Brasil. Além do valor alimentar da castanha, folhas e casca têm uso medicinal em chás e preparos tópicos."
+        }
+      ],
+      "visual": {
+        "habito": "arvore",
+        "folha": "oval",
+        "flor": "panicula",
+        "fruto": "caju",
+        "tronco": "ereto",
+        "espinhos": false,
+        "altura": 1,
+        "abertura": 1.3,
+        "morfologia": "Árvore de copa aberta; fruto-caju (pseudofruto vermelho com castanha)."
+      }
     },
     {
       "id": "erva-cidreira",
@@ -206,12 +499,25 @@
       "composto": "Citral",
       "funcao": "Aldeído",
       "formula": "C10H16O",
-      "molecula": { "centros": 2, "grupos": ["carbonila (C=O)", "cadeia insaturada", "monoterpeno"], "destaque": "–CHO aldeído" },
+      "molecula": {
+        "centros": 2,
+        "grupos": [
+          "carbonila (C=O)",
+          "cadeia insaturada",
+          "monoterpeno"
+        ],
+        "destaque": "–CHO aldeído"
+      },
       "acao": {
         "via": "Oral (chá) e inalação",
         "alvo": "Sistema nervoso e trato digestivo",
         "resumo": "O citral é um aldeído monoterpênico responsável pelo aroma cítrico; contribui para ações calmantes e antibacterianas descritas para a erva-cidreira. A carbonila é o grupo funcional marcante.",
-        "etapas": ["Ingestão/cheiro", "Absorção", "Ação relaxante", "Efeito calmante suave"]
+        "etapas": [
+          "Ingestão/cheiro",
+          "Absorção",
+          "Ação relaxante",
+          "Efeito calmante suave"
+        ]
       },
       "cultura": {
         "historico": "Melissa officinalis é europeia; no Brasil, o nome erva-cidreira também designa Lippia alba, muito usada no Nordeste.",
@@ -220,10 +526,46 @@
       },
       "experimento": "Aroma cítrico + efervescência leve com vinagre/bicarbonato",
       "perguntas": [
-        { "q": ["erva-cidreira", "cidreira", "citral", "aldeído", "aldeido"], "a": "A erva-cidreira contém citral, um aldeído (função orgânica com carbonila C=O terminal). O aroma cítrico intenso da folha esmagada é característico; a efervescência com bicarbonato reforça o caráter ácido de compostos presentes." },
-        { "q": ["erva-cidreira", "ação", "organismo", "calma"], "a": "O citral e outros monoterpênicos contribuem para ações relaxantes e calmantes, além de atividade antibacteriana relatada em estudos fitoquímicos." },
-        { "q": ["erva-cidreira", "história", "cultura", "lippia"], "a": "No Brasil, erva-cidreira refere-se a Melissa officinalis (europeia) e a Lippia alba, nativa e muito popular no Nordeste — entre as mais citadas em levantamentos etnobotânicos potiguares." }
-      ]
+        {
+          "q": [
+            "erva-cidreira",
+            "cidreira",
+            "citral",
+            "aldeído",
+            "aldeido"
+          ],
+          "a": "A erva-cidreira contém citral, um aldeído (função orgânica com carbonila C=O terminal). O aroma cítrico intenso da folha esmagada é característico; a efervescência com bicarbonato reforça o caráter ácido de compostos presentes."
+        },
+        {
+          "q": [
+            "erva-cidreira",
+            "ação",
+            "organismo",
+            "calma"
+          ],
+          "a": "O citral e outros monoterpênicos contribuem para ações relaxantes e calmantes, além de atividade antibacteriana relatada em estudos fitoquímicos."
+        },
+        {
+          "q": [
+            "erva-cidreira",
+            "história",
+            "cultura",
+            "lippia"
+          ],
+          "a": "No Brasil, erva-cidreira refere-se a Melissa officinalis (europeia) e a Lippia alba, nativa e muito popular no Nordeste — entre as mais citadas em levantamentos etnobotânicos potiguares."
+        }
+      ],
+      "visual": {
+        "habito": "erva",
+        "folha": "oval",
+        "flor": "espicula",
+        "fruto": null,
+        "tronco": "verde",
+        "espinhos": false,
+        "altura": 0.95,
+        "abertura": 0.95,
+        "morfologia": "Erva de folhas ovais opostas; espigas de flores branco-creme."
+      }
     },
     {
       "id": "hortela",
@@ -237,12 +579,25 @@
       "composto": "Flavonoides e álcoois monoterpênicos",
       "funcao": "Fenol e álcool",
       "formula": "Variados",
-      "molecula": { "centros": 3, "grupos": ["–OH fenólico", "–OH alcoólico", "anel aromático"], "destaque": "dupla função fenol + álcool" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "–OH fenólico",
+          "–OH alcoólico",
+          "anel aromático"
+        ],
+        "destaque": "dupla função fenol + álcool"
+      },
       "acao": {
         "via": "Tópica e oral",
         "alvo": "Pele e vias respiratórias",
         "resumo": "Compostos fenóicos e monoterpênicos alcoólicos conferem ações antimicrobiana e anti-inflamatória. Os testes seriados com FeCl₃ e NaOH/HCl ajudam a distinguir fenóis de álcoois.",
-        "etapas": ["Aplicação", "Absorção local", "Ação antimicrobiana", "Redução da inflamação"]
+        "etapas": [
+          "Aplicação",
+          "Absorção local",
+          "Ação antimicrobiana",
+          "Redução da inflamação"
+        ]
       },
       "cultura": {
         "historico": "Espécie muito cultivada em quintais do Nordeste; folhas grossas e aroma forte.",
@@ -251,10 +606,48 @@
       },
       "experimento": "FeCl₃ positivo; alteração com NaOH/HCl",
       "perguntas": [
-        { "q": ["hortelã", "hortela", "plectranthus", "fenol", "álcool", "alcool"], "a": "A hortelã-da-folha grossa apresenta fenóis (flavonoides) e álcoois monoterpênicos — duas funções orgânicas. O FeCl₃ indica fenóis; os testes com NaOH e HCl auxiliam na identificação dos álcoois." },
-        { "q": ["hortelã", "ação", "organismo", "antimicrobiano"], "a": "Os fenóis e monoterpênicos alcoólicos conferem ação antimicrobiana e anti-inflamatória, o que embasa o uso tradional em inflamações e doenças respiratórias." },
-        { "q": ["hortelã", "história", "cultura", "nordeste", "citada"], "a": "A hortelã-da-folha grossa é amplamente cultivada em quintais nordestinos; foi a espécie mais citada em levantamento etnobotânico no Seridó e Curimataú (Paraíba/RN)." }
-      ]
+        {
+          "q": [
+            "hortelã",
+            "hortela",
+            "plectranthus",
+            "fenol",
+            "álcool",
+            "alcool"
+          ],
+          "a": "A hortelã-da-folha grossa apresenta fenóis (flavonoides) e álcoois monoterpênicos — duas funções orgânicas. O FeCl₃ indica fenóis; os testes com NaOH e HCl auxiliam na identificação dos álcoois."
+        },
+        {
+          "q": [
+            "hortelã",
+            "ação",
+            "organismo",
+            "antimicrobiano"
+          ],
+          "a": "Os fenóis e monoterpênicos alcoólicos conferem ação antimicrobiana e anti-inflamatória, o que embasa o uso tradional em inflamações e doenças respiratórias."
+        },
+        {
+          "q": [
+            "hortelã",
+            "história",
+            "cultura",
+            "nordeste",
+            "citada"
+          ],
+          "a": "A hortelã-da-folha grossa é amplamente cultivada em quintais nordestinos; foi a espécie mais citada em levantamento etnobotânico no Seridó e Curimataú (Paraíba/RN)."
+        }
+      ],
+      "visual": {
+        "habito": "erva",
+        "folha": "grossa",
+        "flor": "espicula",
+        "fruto": null,
+        "tronco": "verde",
+        "espinhos": false,
+        "altura": 0.9,
+        "abertura": 1.1,
+        "morfologia": "Folhas grossas e carnudas; flores pequenas lilás em espiga."
+      }
     },
     {
       "id": "jurema",
@@ -268,12 +661,25 @@
       "composto": "Alcaloides indólicos (DMT e correlatos)",
       "funcao": "Alcaloide",
       "formula": "C12H16N2 (DMT)",
-      "molecula": { "centros": 3, "grupos": ["anel indólico", "amina terciária", "metilas"], "destaque": "nitrogênio da amina" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "anel indólico",
+          "amina terciária",
+          "metilas"
+        ],
+        "destaque": "nitrogênio da amina"
+      },
       "acao": {
         "via": "Uso tradicional variado; em aula, apenas identificação qualitativa",
         "alvo": "Sistema nervoso (contexto cultural) e pele (uso tópico de cascas)",
         "resumo": "A jurema é rica em alcaloides indólicos (como o N,N-dimetiltriptamina) e taninos. Em sala de aula, o Dragendorff confirma a classe alcaloide; não há ingestão. O uso tradicional é objeto de estudo etnofarmacológico.",
-        "etapas": ["Identificação laboratorial (Dragendorff)", "Precipitado alaranjado", "Conclusão: presença de alcaloides", "Discussão cultural e de segurança"]
+        "etapas": [
+          "Identificação laboratorial (Dragendorff)",
+          "Precipitado alaranjado",
+          "Conclusão: presença de alcaloides",
+          "Discussão cultural e de segurança"
+        ]
       },
       "cultura": {
         "historico": "A jurema tem profundo significado cultural para povos indígenas e afro-brasileiros do Nordeste, associada a rituais e ao 'vinho de jurema'.",
@@ -282,11 +688,54 @@
       },
       "experimento": "Dragendorff → precipitado alaranjado/marrom",
       "perguntas": [
-        { "q": ["jurema", "alcaloide", "dmt", "função"], "a": "A jurema (Mimosa tenuiflora) contém alcaloides indólicos, como o N,N-dimetiltriptamina (DMT), além de taninos. Função orgânica: alcaloide. No laboratório, identifica-se com o reagente de Dragendorff (precipitado alaranjado) — sem ingestão." },
-        { "q": ["jurema", "ação", "organismo", "cultura", "ritual"], "a": "Em contexto cultural, a jurema está ligada a rituais indígenas e afro-brasileiros do Nordeste. Farmacologicamente, os alcaloides indólicos são estudados; em aula, trabalhamos apenas a identificação qualitativa e o respeito ao saber tradicional." },
-        { "q": ["jurema", "história", "cultura", "origem"], "a": "A jurema-preta é nativa da Caatinga e central na cultura de povos indígenas e afro-brasileiros do Nordeste; o 'vinho de jurema' é parte de práticas ritualísticas documentadas pela etnobotânica." },
-        { "q": ["jurema", "segurança", "cuidado"], "a": "Segurança: em ambiente escolar, a jurema serve apenas para testes qualitativos de alcaloides. Nenhum extrato deve ser ingerido. O Dragendorff é manipulado com cuidado pelo professor." }
-      ]
+        {
+          "q": [
+            "jurema",
+            "alcaloide",
+            "dmt",
+            "função"
+          ],
+          "a": "A jurema (Mimosa tenuiflora) contém alcaloides indólicos, como o N,N-dimetiltriptamina (DMT), além de taninos. Função orgânica: alcaloide. No laboratório, identifica-se com o reagente de Dragendorff (precipitado alaranjado) — sem ingestão."
+        },
+        {
+          "q": [
+            "jurema",
+            "ação",
+            "organismo",
+            "cultura",
+            "ritual"
+          ],
+          "a": "Em contexto cultural, a jurema está ligada a rituais indígenas e afro-brasileiros do Nordeste. Farmacologicamente, os alcaloides indólicos são estudados; em aula, trabalhamos apenas a identificação qualitativa e o respeito ao saber tradicional."
+        },
+        {
+          "q": [
+            "jurema",
+            "história",
+            "cultura",
+            "origem"
+          ],
+          "a": "A jurema-preta é nativa da Caatinga e central na cultura de povos indígenas e afro-brasileiros do Nordeste; o 'vinho de jurema' é parte de práticas ritualísticas documentadas pela etnobotânica."
+        },
+        {
+          "q": [
+            "jurema",
+            "segurança",
+            "cuidado"
+          ],
+          "a": "Segurança: em ambiente escolar, a jurema serve apenas para testes qualitativos de alcaloides. Nenhum extrato deve ser ingerido. O Dragendorff é manipulado com cuidado pelo professor."
+        }
+      ],
+      "visual": {
+        "habito": "arbusto",
+        "folha": "pinada",
+        "flor": "globular",
+        "fruto": null,
+        "tronco": "torto",
+        "espinhos": true,
+        "altura": 1.2,
+        "abertura": 1.1,
+        "morfologia": "Tronco torto e espinhoso da caatinga; folhas pinadas; inflorescências globulares lilás."
+      }
     },
     {
       "id": "catingueira",
@@ -300,12 +749,25 @@
       "composto": "Taninos, ácido gálico, catequina e flavonoides",
       "funcao": "Fenol",
       "formula": "Variados (ácido gálico C7H6O5)",
-      "molecula": { "centros": 3, "grupos": ["anel aromático", "hidroxilas fenólicas", "carboxila"], "destaque": "fenóis dos taninos" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "anel aromático",
+          "hidroxilas fenólicas",
+          "carboxila"
+        ],
+        "destaque": "fenóis dos taninos"
+      },
       "acao": {
         "via": "Oral (casca em decocção) e tópica",
         "alvo": "Trato digestivo e processos inflamatórios",
         "resumo": "Os taninos e fenóis da casca têm ações adstringente, anti-inflamatória e antimicrobiana. O FeCl₃ reage com os grupos fenóicos, gerando coloração violeta intensa.",
-        "etapas": ["Preparo da decocção", "Absorção", "Ação adstringente/anti-inflamatória", "Efeito antimicrobiano"]
+        "etapas": [
+          "Preparo da decocção",
+          "Absorção",
+          "Ação adstringente/anti-inflamatória",
+          "Efeito antimicrobiano"
+        ]
       },
       "cultura": {
         "historico": "Árvore emblemática da Caatinga; cascas e flores integram a medicina popular do semiárido nordestino.",
@@ -314,10 +776,46 @@
       },
       "experimento": "FeCl₃ → violeta intenso (taninos/fenóis)",
       "perguntas": [
-        { "q": ["catingueira", "tanino", "fenol", "ácido gálico", "acido galico"], "a": "A catingueira (Poincianella pyramidalis) é rica em taninos, ácido gálico, catequina e flavonoides — todos fenóis. O FeCl₃ a 1% dá coloração violeta intensa, confirmando os grupos fenóicos." },
-        { "q": ["catingueira", "ação", "organismo", "anti-inflamatório"], "a": "Os taninos e fenóis têm ações adstringente, anti-inflamatória e antimicrobiana, o que explica o uso tradicional da casca em inflamações e infecções no semiárido." },
-        { "q": ["catingueira", "história", "cultura", "caatinga"], "a": "A catingueira é endêmica da Caatinga e uma das árvores mais usadas na medicina popular do Nordeste; flores, folhas e cascas entram em chás e preparos — objeto de revisões etnofarmacológicas." }
-      ]
+        {
+          "q": [
+            "catingueira",
+            "tanino",
+            "fenol",
+            "ácido gálico",
+            "acido galico"
+          ],
+          "a": "A catingueira (Poincianella pyramidalis) é rica em taninos, ácido gálico, catequina e flavonoides — todos fenóis. O FeCl₃ a 1% dá coloração violeta intensa, confirmando os grupos fenóicos."
+        },
+        {
+          "q": [
+            "catingueira",
+            "ação",
+            "organismo",
+            "anti-inflamatório"
+          ],
+          "a": "Os taninos e fenóis têm ações adstringente, anti-inflamatória e antimicrobiana, o que explica o uso tradicional da casca em inflamações e infecções no semiárido."
+        },
+        {
+          "q": [
+            "catingueira",
+            "história",
+            "cultura",
+            "caatinga"
+          ],
+          "a": "A catingueira é endêmica da Caatinga e uma das árvores mais usadas na medicina popular do Nordeste; flores, folhas e cascas entram em chás e preparos — objeto de revisões etnofarmacológicas."
+        }
+      ],
+      "visual": {
+        "habito": "arvore",
+        "folha": "pinada",
+        "flor": "espicula",
+        "fruto": null,
+        "tronco": "ereto",
+        "espinhos": false,
+        "altura": 1.1,
+        "abertura": 1,
+        "morfologia": "Árvore de caatinga com copa piramidal; folhas pinadas e flores amarelas."
+      }
     },
     {
       "id": "cumaru",
@@ -331,12 +829,25 @@
       "composto": "Cumarina, ácido vanílico e flavonoides",
       "funcao": "Éter (cumarina) e fenol",
       "formula": "C9H6O2 (cumarina)",
-      "molecula": { "centros": 2, "grupos": ["cumarina (lactona aromática)", "éter cíclico", "fenóis associados"], "destaque": "sistema cumarínico" },
+      "molecula": {
+        "centros": 2,
+        "grupos": [
+          "cumarina (lactona aromática)",
+          "éter cíclico",
+          "fenóis associados"
+        ],
+        "destaque": "sistema cumarínico"
+      },
       "acao": {
         "via": "Oral (casca/casca em chás) e tópica",
         "alvo": "Sistema inflamatório e doloroso",
         "resumo": "A cumarina e derivados fenólicos do cumaru apresentam atividades anti-inflamatória, analgésica e antimicrobiana em estudos pré-clínicos. O aroma de feno caracteriza a classe cumarínica.",
-        "etapas": ["Preparo do extrato", "Absorção", "Modulação da inflamação", "Efeito analgésico/anti-inflamatório"]
+        "etapas": [
+          "Preparo do extrato",
+          "Absorção",
+          "Modulação da inflamação",
+          "Efeito analgésico/anti-inflamatório"
+        ]
       },
       "cultura": {
         "historico": "O cumaru é árvore do semiárido; sementes e cascas têm uso medicinal e, no passado, uso alimentar.",
@@ -345,10 +856,45 @@
       },
       "experimento": "Aroma de feno (cumarina) + FeCl₃ positivo",
       "perguntas": [
-        { "q": ["cumaru", "cumarina", "éter", "eter"], "a": "O cumaru contém cumarina, composto de função éter/lactona aromática, além de fenóis. O aroma de feno/chegoso é típico das cumarinas; o FeCl₃ confirma fenóis associados." },
-        { "q": ["cumaru", "ação", "organismo", "anti-inflamatório"], "a": "Estudos pré-clínicos mostram que a cumarina e extratos de cumaru têm ações anti-inflamatória, analgésica e antimicrobiana — embasando o uso tradicional da casca em dores e inflamações." },
-        { "q": ["cumaru", "história", "cultura", "seridó"], "a": "O cumaru é nativo da Caatinga; em levantamento na ESEC Seridó (RN) foi uma das espécies nativas mais citadas para usos medicinais, com 21 citações." }
-      ]
+        {
+          "q": [
+            "cumaru",
+            "cumarina",
+            "éter",
+            "eter"
+          ],
+          "a": "O cumaru contém cumarina, composto de função éter/lactona aromática, além de fenóis. O aroma de feno/chegoso é típico das cumarinas; o FeCl₃ confirma fenóis associados."
+        },
+        {
+          "q": [
+            "cumaru",
+            "ação",
+            "organismo",
+            "anti-inflamatório"
+          ],
+          "a": "Estudos pré-clínicos mostram que a cumarina e extratos de cumaru têm ações anti-inflamatória, analgésica e antimicrobiana — embasando o uso tradicional da casca em dores e inflamações."
+        },
+        {
+          "q": [
+            "cumaru",
+            "história",
+            "cultura",
+            "seridó"
+          ],
+          "a": "O cumaru é nativo da Caatinga; em levantamento na ESEC Seridó (RN) foi uma das espécies nativas mais citadas para usos medicinais, com 21 citações."
+        }
+      ],
+      "visual": {
+        "habito": "arvore",
+        "folha": "oval",
+        "flor": "panicula",
+        "fruto": null,
+        "tronco": "claro",
+        "espinhos": false,
+        "altura": 1.2,
+        "abertura": 1.1,
+        "morfologia": "Árvore alta de tronco claro; flores branco-rosadas em panícula."
+      }
     },
     {
       "id": "crajiru",
@@ -362,12 +908,25 @@
       "composto": "Flavonoides (luteolina, apigenina, escutelareina) e taninos",
       "funcao": "Fenol (flavonoide)",
       "formula": "Variados (luteolina C15H10O6)",
-      "molecula": { "centros": 3, "grupos": ["anel flavonóide", "hidroxilas", "cromona"], "destaque": "flavonoides fenólicos" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "anel flavonóide",
+          "hidroxilas",
+          "cromona"
+        ],
+        "destaque": "flavonoides fenólicos"
+      },
       "acao": {
         "via": "Tópica (banho/lavagem) e oral",
         "alvo": "Pele e processo inflamatório",
         "resumo": "Os flavonoides do crajiru (luteolina, apigenina entre outros) atuam como antioxidantes e anti-inflamatórios; taninos conferem ação adstringente e cicatrizante. Testes com NaHCO₃ e FeCl₃ confirmam fenóis.",
-        "etapas": ["Aplicação do extrato", "Absorção local", "Ação anti-inflamatória/antioxidante", "Cicatrização"]
+        "etapas": [
+          "Aplicação do extrato",
+          "Absorção local",
+          "Ação anti-inflamatória/antioxidante",
+          "Cicatrização"
+        ]
       },
       "cultura": {
         "historico": "O crajiru é usado por povos indígenas e populações regionais; o extrato vermelho também serve para pintura corporal.",
@@ -376,10 +935,47 @@
       },
       "experimento": "NaHCO₃ → amarelado intenso; FeCl₃ positivo",
       "perguntas": [
-        { "q": ["crajiru", "crajuru", "arrabidaea", "flavonoide", "fenol"], "a": "O crajiru (Arrabidaea chica) contém flavonoides como luteolina, apigenina e escutelareina — fenóis. O NaHCO₃ intensifica a cor amarelada e o FeCl₃ confirma fenóis no extrato." },
-        { "q": ["crajiru", "ação", "organismo", "pele", "cicatrizante"], "a": "Os flavonoides atuam como antioxidantes e anti-inflamatórios; os taninos conferem ação adstringente e cicatrizante, embasando o uso tradicional em ferimentos e inflamações de pele." },
-        { "q": ["crajiru", "história", "cultura", "pintura"], "a": "O crajiru é usado por povos indígenas e comunidades regionais tanto medicinalmente quanto como corante natural para pintura corporal, unindo cultura e ciência." }
-      ]
+        {
+          "q": [
+            "crajiru",
+            "crajuru",
+            "arrabidaea",
+            "flavonoide",
+            "fenol"
+          ],
+          "a": "O crajiru (Arrabidaea chica) contém flavonoides como luteolina, apigenina e escutelareina — fenóis. O NaHCO₃ intensifica a cor amarelada e o FeCl₃ confirma fenóis no extrato."
+        },
+        {
+          "q": [
+            "crajiru",
+            "ação",
+            "organismo",
+            "pele",
+            "cicatrizante"
+          ],
+          "a": "Os flavonoides atuam como antioxidantes e anti-inflamatórios; os taninos conferem ação adstringente e cicatrizante, embasando o uso tradicional em ferimentos e inflamações de pele."
+        },
+        {
+          "q": [
+            "crajiru",
+            "história",
+            "cultura",
+            "pintura"
+          ],
+          "a": "O crajiru é usado por povos indígenas e comunidades regionais tanto medicinalmente quanto como corante natural para pintura corporal, unindo cultura e ciência."
+        }
+      ],
+      "visual": {
+        "habito": "cipó",
+        "folha": "oval",
+        "flor": "tubular",
+        "fruto": null,
+        "tronco": "cipó",
+        "espinhos": false,
+        "altura": 1.2,
+        "abertura": 1,
+        "morfologia": "Cipó de caule em espiral; folhas ao longo do eixo; flores tubulares magenta."
+      }
     },
     {
       "id": "catuaba",
@@ -393,12 +989,25 @@
       "composto": "Alcaloides (derivados tropínicos e correlatos) e taninos",
       "funcao": "Alcaloide",
       "formula": "Variados",
-      "molecula": { "centros": 3, "grupos": ["anel aromático", "amina", "éster"], "destaque": "nitrogênio do alcaloide" },
+      "molecula": {
+        "centros": 3,
+        "grupos": [
+          "anel aromático",
+          "amina",
+          "éster"
+        ],
+        "destaque": "nitrogênio do alcaloide"
+      },
       "acao": {
         "via": "Oral (casca em decocção)",
         "alvo": "Sistema nervoso (uso tradicional tônico)",
         "resumo": "Os extratos de catuaba são ricos em alcaloides e taninos; estudos fitoquímicos relatam ações estimulantes e neuroprotetoras. O Dragendorff confirma a classe alcaloide na identificação escolar.",
-        "etapas": ["Preparo da casca", "Absorção", "Ação tônica (uso tradicional)", "Identificação laboratorial"]
+        "etapas": [
+          "Preparo da casca",
+          "Absorção",
+          "Ação tônica (uso tradicional)",
+          "Identificação laboratorial"
+        ]
       },
       "cultura": {
         "historico": "A catuaba é uma das plantas mais conhecidas da farmacopea brasileira, com nome de origem tupi.",
@@ -407,10 +1016,43 @@
       },
       "experimento": "Dragendorff → precipitado alaranjado/marrom",
       "perguntas": [
-        { "q": ["catuaba", "alcaloide", "função"], "a": "A catuaba (Erythroxylum spp. e táxons afins) contém alcaloides e taninos. Função orgânica: alcaloide. Identifica-se com o reagente de Dragendorff, que forma precipitado alaranjado." },
-        { "q": ["catuaba", "ação", "organismo", "tônico"], "a": "Os extratos de casca têm uso tradicional como tônico e estimulante; estudos fitoquímicos associam os alcaloides a efeitos no sistema nervoso. Em aula, apenas identificação qualitativa." },
-        { "q": ["catuaba", "história", "cultura"], "a": "A catuaba integra a farmacopea brasileira desde o período colonial; o nome é de origem tupi e designa várias espécies usadas como chá tônico." }
-      ]
+        {
+          "q": [
+            "catuaba",
+            "alcaloide",
+            "função"
+          ],
+          "a": "A catuaba (Erythroxylum spp. e táxons afins) contém alcaloides e taninos. Função orgânica: alcaloide. Identifica-se com o reagente de Dragendorff, que forma precipitado alaranjado."
+        },
+        {
+          "q": [
+            "catuaba",
+            "ação",
+            "organismo",
+            "tônico"
+          ],
+          "a": "Os extratos de casca têm uso tradicional como tônico e estimulante; estudos fitoquímicos associam os alcaloides a efeitos no sistema nervoso. Em aula, apenas identificação qualitativa."
+        },
+        {
+          "q": [
+            "catuaba",
+            "história",
+            "cultura"
+          ],
+          "a": "A catuaba integra a farmacopea brasileira desde o período colonial; o nome é de origem tupi e designa várias espécies usadas como chá tônico."
+        }
+      ],
+      "visual": {
+        "habito": "arbusto",
+        "folha": "oval",
+        "flor": "tubular",
+        "fruto": null,
+        "tronco": "ereto",
+        "espinhos": false,
+        "altura": 1.1,
+        "abertura": 0.9,
+        "morfologia": "Arbusto ereto de folhas lisas; flores tubulares branco-creme."
+      }
     },
     {
       "id": "erva-sao-joao",
@@ -424,12 +1066,25 @@
       "composto": "Hipericina, hyperforina e flavonoides",
       "funcao": "Fenol (naftodiantrona)",
       "formula": "C30H16O8 (hipericina)",
-      "molecula": { "centros": 4, "grupos": ["naftodiantrona", "hidroxilas fenólicas", "cromona"], "destaque": "sistema fenólico da hipericina" },
+      "molecula": {
+        "centros": 4,
+        "grupos": [
+          "naftodiantrona",
+          "hidroxilas fenólicas",
+          "cromona"
+        ],
+        "destaque": "sistema fenólico da hipericina"
+      },
       "acao": {
         "via": "Oral (infusão de partes floridas)",
         "alvo": "Sistema nervoso",
         "resumo": "Naftodiantronas e flavonoides da erva-de-são-joão são estudados por ações no sistema nervoso (uso tradicional como calmante) e atividade antioxidante. O FeCl₃ confirma fenóis; o extrato concentrado tende a coloração rosada/avermelhada.",
-        "etapas": ["Infusão das flores", "Absorção", "Ação no SNC", "Efeito calmante"]
+        "etapas": [
+          "Infusão das flores",
+          "Absorção",
+          "Ação no SNC",
+          "Efeito calmante"
+        ]
       },
       "cultura": {
         "historico": "Usada na tradição europeia desde a Antiguidade; no Brasil, é cultivada e comercializada como fitoterápico.",
@@ -438,10 +1093,46 @@
       },
       "experimento": "FeCl₃ positivo; extrato rosado/avermelhado",
       "perguntas": [
-        { "q": ["erva-de-são-joão", "erva de sao joao", "hypericum", "hipericina", "fenol"], "a": "A erva-de-são-joão (Hypericum perforatum) contém hipericina (naftodiantrona), hyperforina e flavonoides — compostos fenóicos. O FeCl₃ confirma fenóis; o extrato concentrado costuma ter coloração rosada." },
-        { "q": ["erva-de-são-joão", "ação", "organismo", "calma", "snc"], "a": "Os compostos fenóicos e naftodiantronas atuam no sistema nervoso central, o que embasa o uso tradicional como calmante; a atividade antioxidante também é documentada." },
-        { "q": ["erva-de-são-joão", "história", "cultura"], "a": "Usada desde a tradição europeia antiga, a erva-de-são-joão tornou-se fitoterápico popular no Brasil, associada a chás calmantes e ao cultivo em quintais e sítios." }
-      ]
+        {
+          "q": [
+            "erva-de-são-joão",
+            "erva de sao joao",
+            "hypericum",
+            "hipericina",
+            "fenol"
+          ],
+          "a": "A erva-de-são-joão (Hypericum perforatum) contém hipericina (naftodiantrona), hyperforina e flavonoides — compostos fenóicos. O FeCl₃ confirma fenóis; o extrato concentrado costuma ter coloração rosada."
+        },
+        {
+          "q": [
+            "erva-de-são-joão",
+            "ação",
+            "organismo",
+            "calma",
+            "snc"
+          ],
+          "a": "Os compostos fenóicos e naftodiantronas atuam no sistema nervoso central, o que embasa o uso tradicional como calmante; a atividade antioxidante também é documentada."
+        },
+        {
+          "q": [
+            "erva-de-são-joão",
+            "história",
+            "cultura"
+          ],
+          "a": "Usada desde a tradição europeia antiga, a erva-de-são-joão tornou-se fitoterápico popular no Brasil, associada a chás calmantes e ao cultivo em quintais e sítios."
+        }
+      ],
+      "visual": {
+        "habito": "erva",
+        "folha": "oval",
+        "flor": "discoidal",
+        "fruto": null,
+        "tronco": "verde",
+        "espinhos": false,
+        "altura": 1.1,
+        "abertura": 0.9,
+        "morfologia": "Erva ereta de folhas pequenas; flores amarelo-ouro em cacho terminal."
+      }
     }
   ],
   "dicas": [
