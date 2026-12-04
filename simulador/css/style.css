@@ -21,14 +21,129 @@ body {
   flex-direction: column;
 }
 
+body.travado { overflow: hidden; }
+
+/* ---------- Tela inicial (splash) ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(149, 213, 178, 0.25) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(188, 108, 37, 0.22) 0%, transparent 50%),
+    linear-gradient(155deg, #081f16 0%, #1b4332 45%, #2d6a4f 100%);
+  overflow: hidden;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+.splash.saindo { opacity: 0; visibility: hidden; }
+
+.splash-plantas span {
+  position: absolute;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  opacity: 0.75;
+  animation: flutuar 5.5s ease-in-out infinite;
+  user-select: none;
+}
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-16px) rotate(5deg); }
+}
+
+.splash-cartao {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 1rem;
+  padding: 2.6rem 3rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 26px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.splash-destaque {
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--verde-claro);
+  margin-bottom: 1rem;
+}
+
+.splash-titulo {
+  font-size: clamp(1.7rem, 4.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+.splash-titulo em {
+  font-style: normal;
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.14);
+  border-radius: 10px;
+  padding: 0 0.35rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.splash-sub {
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.splash-btn {
+  margin-top: 1.8rem;
+  padding: 0.95rem 2.6rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ffd166, #f4a261);
+  color: #1b4332;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.splash-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+}
+.splash-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- Cabeçalho ---------- */
 .topo {
   background: linear-gradient(120deg, var(--verde-escuro), var(--verde));
   color: #fff;
   padding: 1rem 1.5rem;
 }
 
+.topo-conteudo { position: relative; }
+
 .topo h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
 .topo .sub { font-size: 0.85rem; opacity: 0.9; margin-top: 0.25rem; }
+
+.btn-audio {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.btn-audio:hover { background: rgba(255, 255, 255, 0.3); }
 
 .app {
   flex: 1;
@@ -238,6 +353,15 @@ body {
 }
 .rodape a { color: #fff; }
 .rodape .aviso { opacity: 0.75; margin-top: 0.25rem; }
+
+.assinatura {
+  text-align: left;
+  font-size: 0.62rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+  margin-bottom: 0.3rem;
+}
 
 @media (max-width: 960px) {
   .app { grid-template-columns: 1fr; }

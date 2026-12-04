@@ -13,6 +13,43 @@ const state = {
   anima: null,
 };
 
+/* ---------- Áudio (Web Speech API — voz pt-BR) ---------- */
+const audio = { ligado: true };
+
+function vozPtBR() {
+  if (!('speechSynthesis' in window)) return null;
+  const vs = window.speechSynthesis.getVoices();
+  return vs.find((v) => /^pt[-_]BR/i.test(v.lang)) || vs.find((v) => /^pt/i.test(v.lang)) || null;
+}
+
+function falar(...textos) {
+  if (!audio.ligado || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  for (const t of textos) {
+    if (!t) continue;
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'pt-BR';
+    u.rate = 1;
+    u.pitch = 1;
+    const v = vozPtBR();
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function tipoPlanta(p) {
+  const h = p.visual?.habito || '';
+  const mapa = { erva: 'erva', arbusto: 'arbusto', arvore: 'árvore', cipó: 'cipó' };
+  return mapa[h] || p.tipo;
+}
+
+function falarPlanta(p) {
+  falar(
+    `${p.nome}. Tipo de planta: ${tipoPlanta(p)}. Família ${p.familia}. ` +
+    `Composto bioativo: ${p.composto}. Função orgânica: ${p.funcao}. Fórmula: ${p.formula}.`
+  );
+}
+
 async function carregar() {
   const resp = await fetch('data/plantas.json');
   state.plantas = (await resp.json()).plantas;
@@ -31,12 +68,12 @@ function montarLista() {
     b.dataset.id = p.id;
     b.setAttribute('role', 'option');
     b.innerHTML = `<strong>${p.nome}</strong><em>${p.cientifico}</em><span class="regiao-tag">${p.regiao}</span>`;
-    b.addEventListener('click', () => selecionar(p.id));
+    b.addEventListener('click', () => selecionar(p.id, { falar: true }));
     el.appendChild(b);
   }
 }
 
-function selecionar(id) {
+function selecionar(id, opts = {}) {
   const p = state.plantas.find((x) => x.id === id);
   if (!p) return;
   state.atual = p;
@@ -46,6 +83,7 @@ function selecionar(id) {
   montarFicha(p);
   montarSugestoes(p);
   desenhar();
+  if (opts.falar) falarPlanta(p);
 }
 
 function montarFicha(p) {
@@ -117,6 +155,7 @@ function responder(pergunta) {
 }
 
 function perguntar(texto) {
+  const resposta = responder(texto);
   const hist = document.getElementById('chat-historico');
   const u = document.createElement('div');
   u.className = 'msg usuario';
@@ -125,10 +164,11 @@ function perguntar(texto) {
 
   const a = document.createElement('div');
   a.className = 'msg ia';
-  a.innerHTML = `<span class="rotulo">Assistente de IA</span>${responder(texto)}`;
+  a.innerHTML = `<span class="rotulo">Assistente de IA</span>${resposta}`;
   hist.appendChild(a);
   hist.scrollTop = hist.scrollHeight;
   document.getElementById('input-chat').value = '';
+  falar(texto, resposta);
 }
 
 /* ---------- Three.js ---------- */
@@ -564,6 +604,11 @@ function desenharPlanta(p) {
 
 function desenharMolecula(p) {
   const g = state.grupo;
+  const est = p.molecula.estrutura;
+  if (est && est.atomos && est.atomos.length) {
+    desenharEstrutura(g, p, est);
+    return;
+  }
   const cores = [0xe53935, 0x1e88e5, 0x43a047, 0xfdd835, 0x8e24aa];
   const n = p.molecula.centros + 2;
   const pos = [];
@@ -600,6 +645,65 @@ function desenharMolecula(p) {
   info.textContent = `Destaque: ${p.molecula.destaque} · Grupos: ${p.molecula.grupos.join(', ')} · Fórmula: ${p.formula}`;
 
   state.camera.position.set(0, 2.2, 6);
+  state.controls.target.set(0, 2, 0);
+}
+
+const CORES_ATOMO = { C: 0x555555, O: 0xd32f2f, N: 0x1e88e5, S: 0xfbc02d };
+const RAIO_ATOMO = { C: 0.24, O: 0.22, N: 0.23 };
+
+function desenharEstrutura(g, p, est) {
+  const pos = est.atomos.map((a) => new THREE.Vector3(a.x, a.y, 0));
+  const box = new THREE.Box3().setFromPoints(pos);
+  const centro = box.getCenter(new THREE.Vector3());
+  const tam = box.getSize(new THREE.Vector3());
+  const escala = 3.6 / Math.max(tam.x, tam.y, 1);
+  for (const v of pos) { v.sub(centro).multiplyScalar(escala); v.y += 2; }
+
+  pos.forEach((v, i) => {
+    const e = est.atomos[i].e;
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(RAIO_ATOMO[e] ?? 0.24, 20, 16),
+      mat(CORES_ATOMO[e] ?? 0x9e9e9e)
+    );
+    m.position.copy(v);
+    g.add(m);
+  });
+
+  for (const [i, j, ord] of est.ligacoes) {
+    const a = pos[i];
+    const b = pos[j];
+    if (ord >= 2) {
+      const dir = new THREE.Vector3().subVectors(b, a);
+      const perp = new THREE.Vector3(-dir.y, dir.x, 0).normalize().multiplyScalar(0.06);
+      adicionarLigacao(g, a.clone().add(perp), b.clone().add(perp), 0xcfd8dc);
+      adicionarLigacao(g, a.clone().sub(perp), b.clone().sub(perp), 0xcfd8dc);
+    } else {
+      adicionarLigacao(g, a, b, 0xcfd8dc);
+    }
+  }
+
+  for (const idx of est.destaque || []) {
+    if (!pos[idx]) continue;
+    const halo = new THREE.Mesh(
+      new THREE.SphereGeometry(0.46, 16, 12),
+      new THREE.MeshStandardMaterial({ color: 0xff7043, transparent: true, opacity: 0.38 })
+    );
+    halo.position.copy(pos[idx]);
+    g.add(halo);
+  }
+
+  const info = document.getElementById('overlay-info');
+  info.hidden = false;
+  info.textContent = `${p.molecula.nome} · Grupos: ${p.molecula.grupos.join(', ')} · Fórmula: ${p.formula}`;
+
+  const fovRad = (state.camera.fov * Math.PI) / 180;
+  const alt = Math.max(tam.y * escala, 1);
+  const larg = Math.max(tam.x * escala, 1);
+  const aspect = state.camera.aspect || 1.6;
+  const distV = alt / 2 / Math.tan(fovRad / 2);
+  const distH = larg / 2 / Math.tan(fovRad / 2) / aspect;
+  const dist = Math.max(distV, distH) * 1.3 + 1;
+  state.camera.position.set(0, 2, Math.min(dist, 13.5));
   state.controls.target.set(0, 2, 0);
 }
 
@@ -696,7 +800,7 @@ function atualizarLegenda(p, modo) {
     const morfo = p.visual?.morfologia ? `<br/>${p.visual.morfologia}` : '';
     legenda.innerHTML = `<strong>${p.nome}</strong> (<em>${p.cientifico}</em>) · ${p.familia}<br/>${p.regiao}${morfo}<br/>Gire a cena com o mouse; aproxime com a rolagem.`;
   } else if (modo === 'molecula') {
-    legenda.innerHTML = `<strong>${p.composto}</strong> · Função: ${p.funcao} · ${p.formula}<br/>Esferas e barras representam átomos e ligações de forma simplificada.`;
+    legenda.innerHTML = `<strong>${p.molecula.nome}</strong> · Função: ${p.funcao} · ${p.formula}<br/>Esqueleto simplificado — átomos: C cinza, O vermelho, N azul. O halo laranja marca o grupo funcional em destaque.`;
   } else if (modo === 'cultura') {
     /* já definido */
   } else {
@@ -719,5 +823,25 @@ document.getElementById('form-chat').addEventListener('submit', (e) => {
   const v = document.getElementById('input-chat').value.trim();
   if (v) perguntar(v);
 });
+
+document.getElementById('btn-audio').addEventListener('click', () => {
+  audio.ligado = !audio.ligado;
+  const btn = document.getElementById('btn-audio');
+  btn.setAttribute('aria-pressed', String(audio.ligado));
+  btn.textContent = audio.ligado ? '🔊' : '🔇';
+  btn.title = audio.ligado ? 'Desativar narração' : 'Ativar narração';
+  if (audio.ligado) falar('Narração ativada.');
+  else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+
+document.getElementById('btn-comecar').addEventListener('click', () => {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  splash.classList.add('saindo');
+  document.body.classList.remove('travado');
+  setTimeout(() => splash.remove(), 700);
+});
+
+if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 
 carregar();
